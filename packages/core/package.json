@@ -8,10 +8,12 @@
     "test": "bun test",
     "build": "bun run build.ts"
   },
+  "dependencies": {
+    "@opensessions/mux": "workspace:*"
+  },
   "devDependencies": {
-    "@opensessions/tmux": "workspace:*",
-    "@opensessions/tmux-sdk": "workspace:*",
-    "@opensessions/zellij": "workspace:*",
+    "@opensessions/mux-tmux": "workspace:*",
+    "@opensessions/mux-zellij": "workspace:*",
     "@types/bun": "latest",
     "typescript": "^5"
   }
