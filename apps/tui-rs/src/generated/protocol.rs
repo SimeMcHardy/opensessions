@@ -10,14 +10,23 @@ pub struct ProtocolHello {
 }
 
 #[derive(Debug, Clone, PartialEq, Deserialize)]
-#[serde(tag = "type", rename_all = "kebab-case", rename_all_fields = "camelCase")]
+#[serde(
+    tag = "type",
+    rename_all = "kebab-case",
+    rename_all_fields = "camelCase"
+)]
 pub enum ServerMessage {
     Hello(ProtocolHello),
     State(ServerState),
     Focus(FocusUpdate),
-    Resize { width: u32 },
+    Resize {
+        width: u32,
+    },
     Quit,
-    YourSession { name: String, client_tty: Option<String> },
+    YourSession {
+        name: String,
+        client_tty: Option<String>,
+    },
     ReIdentify,
 }
 
@@ -197,32 +206,57 @@ pub enum SessionFilterMode {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
-#[serde(tag = "type", rename_all = "kebab-case", rename_all_fields = "camelCase")]
+#[serde(
+    tag = "type",
+    rename_all = "kebab-case",
+    rename_all_fields = "camelCase"
+)]
 pub enum ClientCommand {
     SwitchSession {
         name: String,
         #[serde(skip_serializing_if = "Option::is_none")]
         client_tty: Option<String>,
     },
-    SwitchIndex { index: u32 },
+    SwitchIndex {
+        index: u32,
+    },
     NewSession,
-    HideSession { name: String },
+    HideSession {
+        name: String,
+    },
     ShowAllSessions,
-    KillSession { name: String },
-    ReorderSession { name: String, delta: i8 },
+    KillSession {
+        name: String,
+    },
+    ReorderSession {
+        name: String,
+        delta: i8,
+    },
     Refresh,
-    MoveFocus { delta: i8 },
-    FocusSession { name: String },
-    MarkSeen { name: String },
+    MoveFocus {
+        delta: i8,
+    },
+    FocusSession {
+        name: String,
+    },
+    MarkSeen {
+        name: String,
+    },
     DismissAgent {
         session: String,
         agent: String,
         #[serde(skip_serializing_if = "Option::is_none")]
         thread_id: Option<String>,
     },
-    SetTheme { theme: String },
-    SetFilter { filter: SessionFilterMode },
-    Identify { client_tty: String },
+    SetTheme {
+        theme: String,
+    },
+    SetFilter {
+        filter: SessionFilterMode,
+    },
+    Identify {
+        client_tty: String,
+    },
     Quit,
     IdentifyPane {
         pane_id: String,
@@ -246,5 +280,7 @@ pub enum ClientCommand {
         #[serde(skip_serializing_if = "Option::is_none")]
         thread_name: Option<String>,
     },
-    ReportWidth { width: u32 },
+    ReportWidth {
+        width: u32,
+    },
 }
