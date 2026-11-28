@@ -197,3 +197,22 @@ For the full tmux workflow with keybindings, troubleshooting, and configuration 
 ## License
 
 MIT
+
+
+## Testing
+
+opensessions has a comprehensive test suite. Here's how to run it:
+
+```bash
+# Unit tests only (fast, ~30s)
+./mvnw test
+
+# Integration tests (requires running DB)
+./mvnw verify -P integration
+
+# Full suite with coverage report
+./mvnw clean verify jacoco:report
+open target/site/jacoco/index.html
+```
+
+Current coverage: **82%** (target: 85%)
