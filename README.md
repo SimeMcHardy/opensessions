@@ -216,3 +216,24 @@ open target/site/jacoco/index.html
 ```
 
 Current coverage: **82%** (target: 85%)
+
+
+## Kubernetes
+
+Deploy opensessions to Kubernetes using Helm:
+
+```bash
+# Add chart
+helm repo add opensessions https://charts.example.com
+helm repo update
+
+# Install
+helm install my-opensessions opensessions/opensessions \
+  --namespace default \
+  --set image.tag=v1.2.0
+```
+
+### Values
+See [values.yaml](helm/opensessions/values.yaml) for all configuration options.
+### Ingress
+Comes with optional Ingress + TLS via cert-manager.
